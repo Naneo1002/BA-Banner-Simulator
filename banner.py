@@ -1,5 +1,5 @@
 import random
-
+#.
 luck = random.randrange(1, 1001)
 
 if  luck <= 785:
