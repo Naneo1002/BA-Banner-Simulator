@@ -1,23 +1,34 @@
 import random
 
-keepPlaying = True
-pity = 10
+def determine_rarity(luck, pity):
+    """Determine rarity based on luck value and pity state"""
+    if pity == 0:
+        luck = random.randrange(786, 1001)
+    
+    if luck <= 785:
+        return "1 star", 10  # No pity reset
+    elif luck <= 970:
+        return "2 star", 10  # Reset pity
+    else:
+        return "3 star", 10  # Reset pity
 
-while keepPlaying:
-    pull = int(input("How many times do you want to pull? >> "))
-
-    while pull > 0:
-        pull -= 1
+def perform_pulls(num_pulls, pity):
+    """Perform multiple pulls and return final pity count"""
+    for _ in range(num_pulls):
         pity -= 1
-        print("Pity: ", pity)
+        print(f"Pity: {pity}")
         luck = random.randrange(1, 1001)
-        if pity == 0:
-            luck = random.randrange(785, 1001)
-        if  luck <= 785:
-            print("1 star")
-        elif luck <= 970:
-            print("2 star")
-            pity = 10
-        else:
-            print("3 star")
-            pity = 10
+        rarity, reset_pity = determine_rarity(luck, pity)
+        print(rarity)
+        pity = reset_pity if rarity != "1 star" else pity
+    return pity
+
+# Main game loop
+pity = 10
+while True:
+    pulls = int(input("How many times do you want to pull? >> "))
+    pity = perform_pulls(pulls, pity)
+    
+    play_again = input("Continue? (y/n) >> ").lower()
+    if play_again != 'y':
+        break
