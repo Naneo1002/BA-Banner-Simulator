@@ -29,7 +29,7 @@ def perform_pulls(num_pulls, pity, pyroxene):
         pity = reset_pity if rarity != "1 star" else pity
     return pity, pyroxene
 
-def display_stats(stats):
+def display_stats(stats, pyroxene):
     """Display session statistics"""
     print("="*50)
     print("SESSION STATISTICS")
@@ -65,11 +65,11 @@ while True:
     print()
     pity, pyroxene = perform_pulls(pulls, pity, pyroxene)
     print()
-    display_stats(stats)
+    display_stats(stats, pyroxene)
     
     play_again = input("Continue? (y/n) >> ").lower()
     if play_again != 'y':
         break
 
 print("\nThanks for playing!")
-display_stats(stats)
+display_stats(stats, pyroxene)

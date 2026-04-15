@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banner Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎲 BANNER SIMULATOR</h1>
+        </div>
+
+        <div class="game-section">
+            <div class="input-group">
+                <label for="pullCount">How many times do you want to pull?</label>
+                <input type="number" id="pullCount" min="1" value="10">
+                <button id="pullBtn">PULL</button>
+            </div>
+
+            <div class="current-status">
+                <div class="status-item">
+                    <span class="label">Current Pity:</span>
+                    <span class="value" id="currentPity">10</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Pyroxene:</span>
+                    <span class="value" id="pyroxene">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="pulls-section">
+            <h2>Recent Pulls</h2>
+            <div id="pullsDisplay" class="pulls-display">
+                <p class="placeholder">No pulls yet...</p>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h2>📊 SESSION STATISTICS</h2>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <span class="stat-label">Total Pulls:</span>
+                    <span class="stat-value" id="totalPulls">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">1 Star:</span>
+                    <span class="stat-value" id="oneStar">0</span>
+                    <span class="stat-percent" id="oneStarPercent">(0.0%)</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">2 Star:</span>
+                    <span class="stat-value" id="twoStar">0</span>
+                    <span class="stat-percent" id="twoStarPercent">(0.0%)</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">3 Star:</span>
+                    <span class="stat-value" id="threeStar">0</span>
+                    <span class="stat-percent" id="threeStarPercent">(0.0%)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button id="resetBtn" class="secondary-btn">RESET SESSION</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
